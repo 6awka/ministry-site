@@ -1,11 +1,7 @@
 <script setup>
-import WelcomeBlock from './components/WelcomeBlock.vue'
+import WelcomeBlock from "./components/WelcomeBlock.vue";
 
-const gallery = [
-  '/images/1.jpg',
-  '/images/2.jpg',
-  '/images/3.jpg',
-]
+const gallery = ["/images/1.jpg", "/images/2.jpg", "/images/3.jpg"];
 </script>
 
 <template>
@@ -16,9 +12,7 @@ const gallery = [
   </div>
 </template>
 <style>
-
 * {
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", sans-serif;
 }
-
 </style>

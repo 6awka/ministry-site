@@ -1,56 +1,54 @@
 <script setup>
-
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted } from "vue";
 
 const props = defineProps({
   gallery: {
     type: Array,
     required: true,
   },
-})
+});
 
-const currentSlide = ref(0)
-const isActivityOpen = ref(false)
-const isDocumentsOpen = ref(false)
-const navMenu = ref(null)
+const currentSlide = ref(0);
+const isActivityOpen = ref(false);
+const isDocumentsOpen = ref(false);
+const navMenu = ref(null);
 
 function handleOutsideClick(event) {
   if (navMenu.value && !navMenu.value.contains(event.target)) {
-    isActivityOpen.value = false
-    isDocumentsOpen.value = false
+    isActivityOpen.value = false;
+    isDocumentsOpen.value = false;
   }
 }
 
 function nextSlide() {
+  if (props.gallery.length < 2) return;
 
-  if (props.gallery.length < 2) return
-
-  currentSlide.value = (currentSlide.value + 1) % props.gallery.length
+  currentSlide.value = (currentSlide.value + 1) % props.gallery.length;
 }
 
-let slideInterval = null
+let slideInterval = null;
 
 onMounted(() => {
   if (props.gallery.length > 1) {
-    slideInterval = setInterval(nextSlide, 5000)
+    slideInterval = setInterval(nextSlide, 5000);
   }
 
-  document.addEventListener('click', handleOutsideClick)
-})
+  document.addEventListener("click", handleOutsideClick);
+});
 
 onUnmounted(() => {
-  clearInterval(slideInterval)
+  clearInterval(slideInterval);
 
-  document.removeEventListener('click', handleOutsideClick)
-})
+  document.removeEventListener("click", handleOutsideClick);
+});
 
 function selectSlide(index) {
-  currentSlide.value = index
+  currentSlide.value = index;
 
-  clearInterval(slideInterval)
+  clearInterval(slideInterval);
 
   if (props.gallery.length > 1) {
-    slideInterval = setInterval(nextSlide, 5000)
+    slideInterval = setInterval(nextSlide, 5000);
   }
 }
 </script>
@@ -58,41 +56,40 @@ function selectSlide(index) {
 <template>
   <body>
     <section class="welcome">
-  
       <div class="menu">
         <div class="menu-logo">
-          <img src="/images/logos/Gerb.png" alt="">
-  
-          <p>
-            Министерство информационной политики
-            Липецкой области
-          </p>
+          <img src="/images/logos/Gerb.png" alt="" />
+
+          <p>Министерство информационной политики Липецкой области</p>
         </div>
-  
+
         <div class="icon-buttons">
           <button class="buttonPrimary">
-            <img src="/images/icons/Vector.png" alt="/\">
+            <img src="/images/icons/Vector.png" alt="/\" />
           </button>
           <button class="buttonPrimary">
-            <img src="/images/icons/Vector.png" alt="/\">
+            <img src="/images/icons/Vector.png" alt="/\" />
           </button>
           <button class="internet-pr">Интернет приемная</button>
         </div>
       </div>
-  
+
       <div class="nav-menu" ref="navMenu">
         <div class="open-item">
-        <button
-          class="nav-menu-item"
-          :class="{ 'is-open': isActivityOpen }"
-          @click="isActivityOpen = !isActivityOpen; isDocumentsOpen = false"
-        >
-          Деятельность
-          <span class="chevron">
-            <img src="/images/icons/Vector-2.png" alt="V">
-          </span>
-        </button>
-  
+          <button
+            class="nav-menu-item"
+            :class="{ 'is-open': isActivityOpen }"
+            @click="
+              isActivityOpen = !isActivityOpen;
+              isDocumentsOpen = false;
+            "
+          >
+            Деятельность
+            <span class="chevron">
+              <img src="/images/icons/Vector-2.png" alt="V" />
+            </span>
+          </button>
+
           <div v-if="isActivityOpen" class="dropdown">
             <div class="dropdown-elements">
               <a href="#">О министерстве</a>
@@ -103,11 +100,17 @@ function selectSlide(index) {
         </div>
         <button class="nav-menu-item">Руководство</button>
         <div class="open-item">
-          <button class="nav-menu-item"
-          :class="{ 'is-open': isDocumentsOpen }"
-          @click="isDocumentsOpen = !isDocumentsOpen; isActivityOpen = false">Документы
+          <button
+            class="nav-menu-item"
+            :class="{ 'is-open': isDocumentsOpen }"
+            @click="
+              isDocumentsOpen = !isDocumentsOpen;
+              isActivityOpen = false;
+            "
+          >
+            Документы
             <span class="chevron">
-              <img src="/images/icons/Vector-2.png" alt="V">
+              <img src="/images/icons/Vector-2.png" alt="V" />
             </span>
           </button>
           <div v-if="isDocumentsOpen" class="dropdown">
@@ -123,10 +126,9 @@ function selectSlide(index) {
         <button class="nav-menu-item">Учреждения</button>
         <button class="nav-menu-item">Контакты</button>
       </div>
-  
+
       <section class="hero">
         <div class="slider">
-    
           <Transition name="slide" mode="out-in">
             <img
               v-if="gallery.length"
@@ -136,37 +138,34 @@ function selectSlide(index) {
               alt="Фотография министерства"
             />
           </Transition>
-    
+
           <div class="ministry-card">
             <div class="ministry-logo">
-              <img src="/images/logos/Gerb-color.png" alt="">
+              <img src="/images/logos/Gerb-color.png" alt="" />
             </div>
-    
-            <p>
-              Министерство информационной политики
-              Липецкой области
-            </p>
+
+            <p>Министерство информационной политики Липецкой области</p>
           </div>
-    
+
           <div class="contacts-card">
             <div class="contact-address">
               <span>Адрес:</span>
               <p>398000, г. Липецк, пл. Ленина-Соборная, 1</p>
             </div>
-    
+
             <div class="contacts-details">
               <div>
                 <span>Телефон:</span>
                 <p>+7 (4742) 22-85-07</p>
               </div>
-    
+
               <div>
                 <span>Почта:</span>
                 <p>pld@admlr.lipetsk.ru</p>
               </div>
             </div>
           </div>
-    
+
           <div class="slider-pagination">
             <button
               v-for="(photo, index) in gallery"
@@ -176,7 +175,6 @@ function selectSlide(index) {
               @click="selectSlide(index)"
             ></button>
           </div>
-    
         </div>
       </section>
     </section>
@@ -184,16 +182,15 @@ function selectSlide(index) {
 </template>
 
 <style scoped>
-
 .welcome {
   width: 100%;
-  padding-right:  80px;
+  padding-right: 80px;
   padding-left: 80px;
   padding-bottom: 80px;
 }
 
 .hero {
-  padding:  80px 0px;
+  padding: 80px 0px;
 }
 
 .menu {
@@ -232,7 +229,7 @@ function selectSlide(index) {
   opacity: 1;
   padding: 8px 16px;
   border-radius: 9999px;
-  background-color: #155DFC;
+  background-color: #155dfc;
   border: none;
   color: white;
   font-size: 16px;
@@ -271,7 +268,7 @@ function selectSlide(index) {
 }
 
 .nav-menu-item:hover {
-  color: #155DFC;
+  color: #155dfc;
 }
 
 .chevron {
@@ -280,12 +277,15 @@ function selectSlide(index) {
 }
 
 .chevron img {
-  transition: transform 0.2s ease, filter 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
 }
 
 .nav-menu-item.is-open .chevron img {
   transform: rotate(180deg);
-  filter: brightness(0) saturate(100%) invert(27%) sepia(96%) saturate(3000%) hue-rotate(210deg);
+  filter: brightness(0) saturate(100%) invert(27%) sepia(96%) saturate(3000%)
+    hue-rotate(210deg);
 }
 
 .dropdown {
@@ -321,7 +321,7 @@ function selectSlide(index) {
 }
 
 .dropdown a:hover {
-  color: #155DFC;
+  color: #155dfc;
 }
 
 .slider {
@@ -370,8 +370,8 @@ function selectSlide(index) {
 
 .ministry-logo img {
   width: 54.053043365478516;
-height: 66.94694519042969;
-opacity: 1;
+  height: 66.94694519042969;
+  opacity: 1;
 }
 
 .ministry-card p {
